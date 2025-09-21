@@ -152,32 +152,7 @@ backend/
 └─ README.md
 ```
 
----
-
-## 🔑 Catatan Penting
-
-* Pastikan `.env` **tidak** di-commit ke GitHub.
-* Folder `uploads/` dapat di-ignore jika hanya untuk file QR code sementara.
-* Endpoint API memerlukan **token JWT** (untuk route yang butuh login).
-* Saat deploy di Vercel:
-
-  * Jangan gunakan HTTPS manual (`https.createServer`).
-  * Cukup `app.listen()` saja.
-
----
-
 ## 📜 Lisensi
 
 Proyek ini dibuat untuk kebutuhan internal kejuaraan Taekwondo.
 Gunakan dan modifikasi sesuai kebutuhan.
-
-```
-
----
-
-Dengan README ini:
-- Orang lain yang ingin menjalankan API kamu akan langsung mengerti langkahnya.
-- Kamu punya dokumentasi endpoint yang jelas.
-
-Apakah kamu juga ingin saya buatkan contoh **README untuk frontend** supaya jelas cara menjalankan login.html / index.html?
-```
