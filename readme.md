@@ -1,10 +1,3 @@
-Siap ✅
-Berikut adalah **README.md** yang rapi untuk folder **backend** project kamu.
-Kamu bisa langsung menyimpannya di: `backend/README.md`
-
----
-
-````md
 # 🥋 Taekwondo API
 
 Backend untuk aplikasi manajemen peserta dan bagan kejuaraan Taekwondo.  
