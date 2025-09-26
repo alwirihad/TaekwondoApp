@@ -14,7 +14,7 @@ app.use(express.json({ limit: '5mb' }));
 
 // Routes
 app.use('/api/auth', authRoutes);
-app.use('/uploads', express.static("uploads"));
+//app.use('/uploads', express.static("uploads"));
 app.use('/api/peserta/bracket', pesertaBracketRoutes);
 app.use('/api/peserta', pesertaRoutes);
 

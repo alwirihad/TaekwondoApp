@@ -19,7 +19,9 @@ export const createPeserta = async (req, res) => {
           .replace(/\s+/g, "_")
           .replace(/[^a-z0-9_-]/g, "");
         const fileName = `peserta_${safeName}_${qrToken}.png`;
-        const qrPath = await generateQRCodeFile(qrToken, fileName);
+
+        // 🔹 generateQRCodeFile sekarang return public URL dari Supabase
+        const qrUrl = await generateQRCodeFile(qrToken, fileName);
 
         return {
           nama: item.nama,
@@ -31,7 +33,7 @@ export const createPeserta = async (req, res) => {
           tinggi_badan: item.tinggi_badan,
           umur: item.umur,
           qr_token: qrToken,
-          qr_image: qrPath,
+          qr_image: qrUrl, // langsung URL dari Supabase Storage
           status: "belum tanding",
           no_partai: item.no_partai ?? null,
         };
@@ -50,11 +52,9 @@ export const createPeserta = async (req, res) => {
   }
 };
 
+
 /* ============================================================
    GET semua peserta (JOIN kelas & kategori)
-   ============================================================ */
-/* ============================================================
-   GET semua peserta (JOIN kelas & kategori) — Sudah terurut
    ============================================================ */
 export const getPeserta = async (req, res) => {
   try {
@@ -225,8 +225,8 @@ export const scanPeserta = async (req, res) => {
     }
 
     let nextStatus = peserta.status;
-      if (peserta.status === "belum tanding") nextStatus = "sudah ada";
-      else if (peserta.status === "sudah ada") nextStatus = "sudah tanding";
+      if (peserta.status === "belum tanding") nextStatus = "siap tanding";
+      else if (peserta.status === "siap tanding") nextStatus = "sudah tanding";
 
 
     const { data, error } = await supabase
